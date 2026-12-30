@@ -34,3 +34,26 @@ Full setup: run Qdrant (Docker), set `OPENAI_API_KEY` in your environment (never
 
 ## Notes
 `main.py` is a small runnable FastAPI version with in-memory chunking and TF-IDF retrieval returning cited chunks. No API keys or personal data are included.
+
+## Wired Frontend + Real Backend
+
+The `index.html` frontend (vanilla JS) is wired to the real FastAPI backend in `backend/` (SQLite storage). When the backend is reachable the UI shows a **LIVE BACKEND** badge; otherwise it falls back to simulated/demo data.
+
+### Tech Stack (wired version)
+- FastAPI + Uvicorn (Python) backend in `backend/`
+- SQLite database (`backend/database.py`)
+- Vanilla JS frontend (`index.html`)
+- Tests: `backend/test_api.py`
+
+### Run Instructions
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --port 8002
+```
+Then open `index.html` in your browser. The **LIVE BACKEND** badge confirms the frontend is talking to the backend on port 8002.
+
+### Main Endpoints
+- `POST /api/documents` — upload/ingest a document
+- `POST /api/query` — ask a question, get a RAG answer with citations
+- `DELETE /api/documents/{id}` — delete a document
